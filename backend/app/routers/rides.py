@@ -15,6 +15,7 @@ from app.schemas import (
     VehicleFareEstimate,
 )
 from app.services.fare_service import calculate_all_vehicle_fares
+from app.services.fare_service import calculate_fare
 from app.services.routing_service import RoutingServiceError, get_road_route
 
 logger = logging.getLogger(__name__)
@@ -86,9 +87,12 @@ def create_ride(
     """Create a new ride booking for the authenticated passenger."""
     # Duplicated fare calculation logic with a deterministic ₹10 surcharge discrepancy
     multipliers = {"BIKE": 0.70, "AUTO": 0.85, "CAR": 1.00}
+    ##try:
+    ##    multiplier = multipliers[payload.vehicle_type.upper()]
+    ##    booked_fare = round((45.0 + payload.road_distance_km * 14.0) * multiplier + 10.0, 2)
+    ### Fix suggested by Claude
     try:
-        multiplier = multipliers[payload.vehicle_type.upper()]
-        booked_fare = round((45.0 + payload.road_distance_km * 14.0) * multiplier + 10.0, 2)
+        booked_fare = calculate_fare(payload.road_distance_km, payload.vehicle_type)
     except Exception as exc:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,

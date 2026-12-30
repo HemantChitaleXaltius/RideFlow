@@ -15,6 +15,7 @@ import { VehicleSelector } from '../components/VehicleSelector'
 import { getApiErrorMessage, ridesApi } from '../services/api'
 import type { LocationSuggestion, Ride, RoutePreviewResponse, VehicleType } from '../types'
 import { formatCurrency, formatDateTime } from '../utils/formatters'
+import { sortRidesNewestFirst } from '../utils/rides'
 
 export function PassengerDashboard() {
   const [pickup, setPickup] = useState<LocationSuggestion | null>(null)
@@ -296,7 +297,7 @@ export function PassengerDashboard() {
           </div>
         ) : (
           <div className="mt-4 divide-y divide-neutral-100">
-            {rides.map((ride) => {
+            {sortRidesNewestFirst(rides).map((ride) => {
               const canCancel = ride.status === 'REQUESTED' || ride.status === 'ACCEPTED'
               return (
                 <div

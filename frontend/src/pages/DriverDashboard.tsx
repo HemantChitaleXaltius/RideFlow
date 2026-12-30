@@ -5,6 +5,7 @@ import { StatusBadge } from '../components/StatusBadge'
 import { getApiErrorMessage, ridesApi } from '../services/api'
 import type { Ride } from '../types'
 import { formatCurrency, formatDateTime } from '../utils/formatters'
+import { sortRidesNewestFirst } from '../utils/rides'
 
 export function DriverDashboard() {
   const [availableRides, setAvailableRides] = useState<Ride[]>([])
@@ -178,7 +179,7 @@ export function DriverDashboard() {
               </p>
             ) : (
               <div className="mt-4 divide-y divide-neutral-100">
-                {myRides.map((ride) => (
+                {sortRidesNewestFirst(myRides).map((ride) => (
                   <div key={ride.id} className="space-y-2.5 py-3.5">
                     <div className="flex items-start justify-between gap-3">
                       <div className="space-y-1">
